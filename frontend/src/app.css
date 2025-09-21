@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: oklch(59.97% 0.211 255.43);
+  --color-secondary: oklch(65.07% 0.174 259.73);
+  
+  --font-sans: 'Inter', system-ui, sans-serif;
+  
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+}

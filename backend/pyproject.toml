@@ -1,0 +1,118 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Medical Coding Tool"
+readme = "README.md"
+requires-python = ">=3.12"
+
+# Date is 9/20/25
+dependencies = [
+    # Core Framework
+    "fastapi==0.117.1",                    # Web framework
+    "uvicorn[standard]==0.34.0",           # ASGI server
+    "gunicorn==23.0.0",                    # Production WSGI server
+    "starlette==0.41.3",                   # ASGI framework
+    
+    # Database
+    "sqlalchemy[asyncio]==2.0.43",         # ORM with async support
+    "asyncpg==0.30.0",                     # PostgreSQL async driver
+    "alembic==1.14.0",                     # Database migrations
+    "greenlet==3.1.1",                     # SQLAlchemy async support
+    
+    # Data Validation
+    "pydantic==2.10.3",                    # Data validation
+    "pydantic-settings==2.8.0",            # Settings management
+    "email-validator==2.2.0",              # Email validation
+    
+    # Authentication & Security
+    "python-jose[cryptography]==3.3.0",    # JWT tokens
+    "passlib[bcrypt]==1.7.4",              # Password hashing
+    "python-multipart==0.0.18",            # Form data parsing
+    "cryptography==43.0.3",                # Cryptographic operations
+    "pyotp==2.9.0",                        # TOTP/2FA support
+    
+    # Caching & Session
+    "redis[hiredis]==5.2.0",               # Redis with C parser
+    "aiocache==0.12.3",                    # Async caching
+    
+    # Background Tasks
+    "arq==0.26.1",                         # Async task queue
+    "croniter==5.0.1",                     # Cron scheduling
+    
+    # HTTP & Networking
+    "httpx==0.28.1",                       # Async HTTP client
+    "aiofiles==24.1.0",                    # Async file operations
+    
+    # Data Processing
+    "orjson==3.10.12",                     # Fast JSON serialization
+    "python-dateutil==2.9.0.post0",        # Date parsing
+    "pytz==2024.2",                        # Timezone support
+    
+    # Search & Text Processing
+    "rapidfuzz==3.10.1",                   # Fuzzy string matching
+    "nltk==3.9.1",                         # Natural language processing
+    
+    # Monitoring & Logging
+    "structlog==24.4.0",                   # Structured logging
+    "python-json-logger==3.2.0",           # JSON logging
+    "sentry-sdk[fastapi]==2.18.0",         # Error tracking
+    
+    # Utilities
+    "python-dotenv==1.0.1",                # Environment file support
+    "tenacity==9.0.0",                     # Retry logic
+    "validators==0.34.0",                  # Data validators
+]
+
+[dependency-groups]
+dev = [
+    # Testing
+    "pytest==8.3.3",
+    "pytest-asyncio==0.24.0",
+    "pytest-cov==6.0.0",
+    "pytest-env==1.1.5",
+    "pytest-mock==3.14.0",
+    "httpx==0.28.1",                       # For test client
+    "faker==30.8.2",                       # Test data generation
+    
+    # Code Quality
+    "ruff==0.8.4",                         # Fast Python linter
+    "black==24.10.0",                      # Code formatter
+    "mypy==1.14.0",                        # Type checking
+    "bandit[toml]==1.8.0",                 # Security linting
+    "safety==3.2.10",                      # Dependency security check
+    
+    # Development Tools
+    "ipython==8.29.0",                     # Enhanced REPL
+    "rich==13.9.4",                        # Rich terminal output
+    "watchdog==6.0.0",                     # File watching
+    "pre-commit==4.0.1",                   # Git hooks
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "S",   # flake8-bandit (security)
+    "UP",  # pyupgrade
+]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "--strict-markers --cov=app --cov-report=term-missing"
+asyncio_mode = "auto"
